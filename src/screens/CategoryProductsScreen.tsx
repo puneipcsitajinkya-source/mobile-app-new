@@ -64,8 +64,8 @@ interface ProductCardProps {
 
 const { width } = Dimensions.get('window');
 const SIDEBAR_WIDTH = 96;
-const FULL_CARD_WIDTH  = (width - 28) / 2;          // no sidebar: 2 cols, 6px gap on each side
-const SIDE_CARD_WIDTH  = ((width - SIDEBAR_WIDTH) - 20) / 2; // with sidebar: 2 cols, smaller column
+const FULL_CARD_WIDTH = (width - 28) / 2;          // no sidebar: 2 cols, 6px gap on each side
+const SIDE_CARD_WIDTH = ((width - SIDEBAR_WIDTH) - 20) / 2; // with sidebar: 2 cols, smaller column
 
 // Fixed image size — same for every product card so all images are equal
 const FULL_IMG_SIZE = FULL_CARD_WIDTH - 16;   // card width minus horizontal padding
@@ -195,15 +195,15 @@ const ProductCard = React.memo(function ProductCard({
 
       {/* ── Content below image ── */}
       <View style={styles.cardContent}>
-        
+
         <TouchableOpacity onPress={() => onPress(item._id)} activeOpacity={0.93}>
           {/* Delivery Row */}
-          <View style={styles.deliveryRow}>
+          {/* <View style={styles.deliveryRow}>
             <Ionicons name="time" size={11} color="#64748b" style={{ marginRight: 2 }} />
             <Text style={styles.deliveryText}>
               {language === 'mr' ? '८ मिनिटे' : language === 'hi' ? '८ मिनट' : '8 mins'}
             </Text>
-          </View>
+          </View> */}
 
           {/* Name */}
           <Text style={styles.cardName} numberOfLines={2}>{tProduct(item.name)}</Text>
@@ -226,14 +226,14 @@ const ProductCard = React.memo(function ProductCard({
           </View>
 
           {/* Rating Row */}
-          <View style={styles.ratingRow}>
+          {/* <View style={styles.ratingRow}>
             <View style={styles.stars}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Ionicons key={i} name="star" size={10} color={i < 4 ? '#fbbf24' : '#cbd5e1'} />
               ))}
             </View>
             <Text style={styles.ratingCount}>{reviewCount.toLocaleString()}</Text>
-          </View>
+          </View> */}
         </TouchableOpacity>
 
         {/* Unit and Action Row */}
@@ -313,7 +313,7 @@ export default function CategoryProductsScreen({ navigation, route }: Props) {
       if (productResult.status === 'fulfilled') {
         const prodData = productResult.value.data || [];
         setProducts(prodData);
-        
+
         // Prefetch products images for instant rendering on scroll
         if (Array.isArray(prodData)) {
           prodData.slice(0, 15).forEach((p: Product) => {
@@ -331,7 +331,7 @@ export default function CategoryProductsScreen({ navigation, route }: Props) {
       if (subcategoryResult.status === 'fulfilled') {
         const subcatData = subcategoryResult.value.data || [];
         setSubcategories(subcatData);
-        
+
         // Prefetch subcategory images
         if (Array.isArray(subcatData)) {
           subcatData.forEach((s: Subcategory) => {
@@ -443,8 +443,8 @@ export default function CategoryProductsScreen({ navigation, route }: Props) {
               language === 'mr'
                 ? `"${tCategory(categoryName)}" मध्ये शोधा...`
                 : language === 'hi'
-                ? `"${tCategory(categoryName)}" में खोजें...`
-                : `Search in ${tCategory(categoryName)}...`
+                  ? `"${tCategory(categoryName)}" में खोजें...`
+                  : `Search in ${tCategory(categoryName)}...`
             }
             placeholderTextColor="#94a3b8"
             value={searchQuery}
